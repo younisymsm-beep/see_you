@@ -1,1 +1,50 @@
+name: Build See You Android APK
 
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Initialize Flutter platforms if missing
+        run: flutter create --org seeyou --project-name see_you .
+
+      - name: Set package name to seeyou.com
+        run: |
+          if [ -f android/app/build.gradle ]; then
+            sed -i 's/applicationId ".*"/applicationId "seeyou.com"/g' android/app/build.gradle
+            sed -i 's/namespace ".*"/namespace "seeyou.com"/g' android/app/build.gradle
+          fi
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i 's/applicationId = ".*"/applicationId = "seeyou.com"/g' android/app/build.gradle.kts
+            sed -i 's/namespace = ".*"/namespace = "seeyou.com"/g' android/app/build.gradle.kts
+          fi
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: see-you-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
