@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1024652255241",
+    "project_id": "see-you-a49c4",
+    "storage_bucket": "see-you-a49c4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1024652255241:android:7542e65eb370852d2e18d8",
+        "android_client_info": {
+          "package_name": "seeyou.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1024652255241-h4t2btle6d4tni4q4md5tfrii8etv12q.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxcwDf2E31npM4CPqUablSHgSrtCQt2Eo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1024652255241-h4t2btle6d4tni4q4md5tfrii8etv12q.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
